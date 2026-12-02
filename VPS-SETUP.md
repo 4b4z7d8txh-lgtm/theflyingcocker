@@ -146,9 +146,14 @@ server matches `main` again.
    link damaged by the work mailbox; Obsidian's own ✕ quits the app on the
    server (reopen: right-click the empty screen → Obsidian, or
    `docker restart` the linuxserver/obsidian container). Leave by closing
-   the browser tab, then Sign out on the members page. Not yet checked:
-   whether the nightly vault backup (`/root/backups/obsidian`) is running
-   (`crontab -l | grep -i obsidian; ls -lt /root/backups/obsidian | head -4`).
+   the browser tab, then Sign out on the members page. Nightly vault
+   backup checked 2026-12-02: runs every night ("backup OK" in
+   `/var/log/obsidian-backup.log`, files in `/root/backups/obsidian`).
+   **But the GitHub copy was never connected**: `/root/obsidian-sync/backup-repo`
+   was missing, so the private repo `4b4z7d8txh-lgtm/obsidian-vault` only
+   had its "Initial commit" (2 Nov). Fix given 2026-12-02: make the deploy
+   key, add it on GitHub with write access, save the repo address, run the
+   backup once *(unconfirmed whether done)*.
 2. **Second password on the vault** (after the website login): probably the
    Obsidian container's own login *(unconfirmed)*. Owner wants one login.
 3. The ob./wf. landing pages and `minecraps.html` still mention "Flying Cocker"
