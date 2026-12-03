@@ -189,6 +189,10 @@ server matches `main` again.
    **Sync mode** had become **"On events"** (both devices on LiveSync 1.0.50).
    "On events" never sends files the Zotero program writes on the server, so
    **Sync mode must be "LiveSync" on the website Obsidian and the phone.**
+   **2026-12-03:** notes no longer have a `# Title` heading. Obsidian already
+   shows the filename, so the heading showed the title twice. Filenames are
+   unchanged because the graph uses them. After updating the program, run `--full` once to fix
+   the existing notes ("My thoughts" are kept).
    CouchDB log showed only connection checks, no `_changes`/`_bulk_docs`
    (= no real sync). Fixed by setting Sync mode back to LiveSync on both and
    running **Sync now** (the 1.0.x name for "Replicate now"); confirmed
