@@ -348,7 +348,8 @@ def render_book(d, username, annotation_groups, notes):
         fm.append("zotero_link: " + yaml_str(link))
     fm += ["tags:", "  - zotero", "---"]
 
-    body = ["# " + title]
+    # No "# Title" heading: Obsidian already shows the filename as the title.
+    body = []
     info = " · ".join(x for x in (", ".join(authors), year) if x)
     if link:
         info = (info + " · " if info else "") + "[Open in Zotero](%s)" % link
@@ -383,7 +384,12 @@ def render_standalone(d, username):
     if link:
         fm.append("zotero_link: " + yaml_str(link))
     fm += ["tags:", "  - zotero", "  - zotero-note", "---"]
-    body = html_to_md(d.get("note", ""), demote=0) or "*(empty note)*"
+    body = html_to_md(d.get("note", ""), demote=0)
+    # The note's first heading became the filename; don't repeat it inside.
+    first, _, rest = body.partition("\n")
+    if first.startswith("#"):
+        body = rest.strip()
+    body = body or "*(empty note)*"
     if link:
         body += "\n\n[Open in Zotero](%s)" % link
     return "\n".join(fm) + "\n\n" + body + "\n\n" + END_MARK

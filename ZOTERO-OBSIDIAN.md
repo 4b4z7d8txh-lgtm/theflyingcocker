@@ -27,10 +27,16 @@ OBSIDIAN-SYNC.md section 3 must be done first.
 ## What you get
 
 - `Zotero/Author Year – Title.md` for every book/article that has highlights
-  or notes: title, authors, year, ISBN/DOI, a link to the item on zotero.org,
+  or notes: authors, year, ISBN/DOI, a link to the item on zotero.org,
   then **Highlights** (in page order, with page numbers, your comments and
   tags) and **Notes** (your Zotero notes for that item).
 - `Zotero/Notes/<first line>.md` for each standalone note (not attached to an item).
+- **No `# Title` heading inside the note.** Obsidian already shows the
+  filename as the title, so a heading would repeat it. The title is still in
+  the `title:` line at the top (the note's properties). For standalone notes, the
+  first heading becomes the filename and isn't repeated inside. If the note
+  starts with plain text instead, that text stays.
+  The filenames haven't changed, so links and the graph ("galaxy") still work.
 - Each file has a line `<!-- zotero:end … -->`. **Above it** is rewritten
   from Zotero every time something changes. **Below it** ("My thoughts") is
   yours: the program never touches it. If a title changes in Zotero, the file
