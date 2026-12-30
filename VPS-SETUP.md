@@ -223,9 +223,13 @@ server matches `main` again.
    running **Sync now** (the 1.0.x name for "Replicate now"); confirmed
    working by the owner 2026-11-17.
 6d. **AI notes → Obsidian** (AI-NOTES.md): built and tested on a test copy
-   2026-12-30, **not yet installed**. Needs `main` to have the files and the
-   vault repo to have branch `ai`, then the setup line in AI-NOTES.md.
-   Personal notes only; work notes are off limits.
+   2026-12-30, **not yet installed**. Branch `ai` of the
+   vault repo is ready (rules note + first brief). **Next:** the owner runs the
+   setup line in AI-NOTES.md, then checks the `AI` folder shows in Obsidian.
+   Personal notes only; work notes are off limits. Still to decide with the
+   owner: day and time for an automatic weekly brief; whether the nightly
+   backup should stop sending work notes to GitHub (older copies there would
+   need a separate clean-up).
 7. Later (owner's choice): rate limit or fail2ban on `zo.…/dav/` against
    password guessing — do it together with item 4.
 
