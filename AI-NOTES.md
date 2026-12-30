@@ -40,6 +40,16 @@ It reuses the backup's GitHub key and address, so there's nothing to type.
   the private GitHub repo. The rule stops the AI reading them; it doesn't
   remove them from GitHub.
 
+## Actions → Apple Reminders
+
+The Sunday task also updates `AI/Reminders.md` (branch `ai`): one action per
+line, `Title | YYYY-MM-DD`, date optional, nothing else in the file. A
+Shortcuts automation on the owner's iPhone reads it from the GitHub API
+(read-only token, kept only in the shortcut) and adds the lines missing from
+the Reminders list "Personal OS". It compares titles, so never reword a line
+that is already there. One-way: ticking a reminder doesn't tick Obsidian.
+*(Phone side not yet confirmed, 2026-12-30.)*
+
 | What | Command |
 |---|---|
 | Did it run? (read-only) | `tail -n 20 /var/log/ai-notes.log` |
