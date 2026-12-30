@@ -36,6 +36,7 @@ Related guides in this repo:
 | Web server | Nginx 1.24 |
 | HTTPS | Certbot / Let's Encrypt (auto-renews) |
 | Log in | SSH as `root` |
+| OpenSSH | Ubuntu's own package, `1:9.6p1-3ubuntu13.20` (checked 2026-12-30). Keep using `apt`: Ubuntu adds security fixes to 9.6, so don't build 10.x by hand. |
 | Files owned by | user `deployuser`, group `www-data` |
 | Owner's terminal | **Phone.** Pasted text loses its line breaks, so every command given to the owner must be a **single line** (join steps with `;` or `&&`). |
 
@@ -160,6 +161,10 @@ server matches `main` again.
    in their body text (not in the header). The owner asked to remove the name
    from every page. Confirm with the owner whether the body text counts.
 4. Security hardening: ufw firewall, key-only SSH, `unattended-upgrades`.
+   **Gotcha (post-quantum SSH, e.g. the Termius checklist email):** never add
+   `KexAlgorithms mlkem768x25519-sha256` on Ubuntu 24.04. OpenSSH 9.6 rejects
+   it and SSH won't start again (lockout). It needs OpenSSH 9.9+, and
+   `ssh-mldsa44-ed25519` keys need 10.6+. Revisit after an Ubuntu upgrade.
 5. Optional: automate deploys (deploy key + script).
 6. **Zotero file sync on `zo.`** (WebDAV): live since 2026-11-11 — DNS added,
    setup script ran, iPhone **Verify Server** OK. Still to do: set up Zotero
