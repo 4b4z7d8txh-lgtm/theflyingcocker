@@ -136,7 +136,9 @@ ls -lh /root/backups/obsidian              # what's kept
 
 **Is the GitHub copy connected?** `cat /root/obsidian-sync/backup-repo` shows
 the repo address; "No such file" means it was never connected (the case until
-2026-12-02, so the repo held only its README). To connect it without re-running
+2026-12-02, so the repo held only its README). Connected since
+(backups seen on GitHub up to 2026-12-25). It is a one-way copy: don't edit
+notes on GitHub, they won't come back to Obsidian. To connect it without re-running
 the whole setup: (1) make/show the key:
 `mkdir -p /root/.ssh && chmod 700 /root/.ssh && ( [ -s /root/.ssh/obsidian_backup_ed25519 ] || ssh-keygen -q -t ed25519 -N "" -C "obsidian-backup@theflyingcocker" -f /root/.ssh/obsidian_backup_ed25519 ) && cat /root/.ssh/obsidian_backup_ed25519.pub`
 (2) add it on GitHub as a deploy key **with write access**; (3) save the
