@@ -229,7 +229,8 @@ server matches `main` again.
    Personal notes only; work notes are off limits. The scheduled
    task "Weekly personal brief" (claude.ai/code/routines) rewrites
    `AI/Brief.md` every Sunday at 18:40 UK time, first run 2027-01-03. The
-   owner must add the `obsidian-vault` repo to that task *(unconfirmed)*.
+   `obsidian-vault` repo is attached to it. Test run 2026-12-30 OK: it opened
+   personal folders only and pushed the brief to branch `ai`.
    Still to decide with the owner: whether the nightly
    backup should stop sending work notes to GitHub (older copies there would
    need a separate clean-up).
