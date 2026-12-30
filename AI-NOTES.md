@@ -42,13 +42,11 @@ It reuses the backup's GitHub key and address, so there's nothing to type.
 
 ## Actions → Apple Reminders
 
-The Sunday task also updates `AI/Reminders.md` (branch `ai`): one action per
-line, `Title | YYYY-MM-DD`, date optional, nothing else in the file. A
-Shortcuts automation on the owner's iPhone reads it from the GitHub API
-(read-only token, kept only in the shortcut) and adds the lines missing from
-the Reminders list "Personal OS". It compares titles, so never reword a line
-that is already there. One-way: ticking a reminder doesn't tick Obsidian.
-*(Phone side not yet confirmed, 2026-12-30.)*
+The Sunday task ends with a copy-ready box of **new** actions. The owner
+pastes it into a normal chat in the Claude iPhone app, which can add to Apple
+Reminders (Code chats and scheduled tasks can't). `AI/Reminders.md` on branch
+`ai` records what was already given. Ticking a reminder doesn't tick
+Obsidian. An iPhone Shortcut was tried on 2026-12-30 and dropped: too complex.
 
 | What | Command |
 |---|---|
