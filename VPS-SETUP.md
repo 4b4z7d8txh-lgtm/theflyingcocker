@@ -14,6 +14,7 @@ Related guides in this repo:
 - **[OBSIDIAN-SYNC.md](OBSIDIAN-SYNC.md)**: phone + work-laptop sync (Self-hosted LiveSync via CouchDB) and backups.
 - **[ZOTERO-SYNC.md](ZOTERO-SYNC.md)**: Zotero attachment-file sync over WebDAV (`zo.`) and its backups.
 - **[ZOTERO-OBSIDIAN.md](ZOTERO-OBSIDIAN.md)**: Zotero notes and highlights copied into the Obsidian vault every 15 minutes.
+- **[AI-NOTES.md](AI-NOTES.md)**: AI-written notes copied into the vault's `AI` folder; which notes an AI may read.
 - **[MINECRAFT-SERVER.md](MINECRAFT-SERVER.md)**: the Bedrock game server (`mc.`).
 - **[SETUP.md](SETUP.md)**: Firebase setup.
 
@@ -156,7 +157,8 @@ server matches `main` again.
    key, add it on GitHub with write access, save the repo address, run the
    backup once. **Connected and working** (checked 2026-12-30: newest commit
    is "Backup 2026-12-25"; nights with no changes make no commit). Claude can
-   read the vault by adding that private repo to a chat, read-only.
+   read the vault by adding that private repo to a chat (**personal notes
+   only**, see AI-NOTES.md).
    **Gotcha:** the copy is one-way (server → GitHub). Never push to that
    repo's `main`: the edit won't reach Obsidian, and the nightly push would
    then be rejected. Never put vault content in this repo, which is public.
@@ -220,6 +222,10 @@ server matches `main` again.
    (= no real sync). Fixed by setting Sync mode back to LiveSync on both and
    running **Sync now** (the 1.0.x name for "Replicate now"); confirmed
    working by the owner 2026-11-17.
+6d. **AI notes → Obsidian** (AI-NOTES.md): built and tested on a test copy
+   2026-12-30, **not yet installed**. Needs `main` to have the files and the
+   vault repo to have branch `ai`, then the setup line in AI-NOTES.md.
+   Personal notes only; work notes are off limits.
 7. Later (owner's choice): rate limit or fail2ban on `zo.…/dav/` against
    password guessing — do it together with item 4.
 
