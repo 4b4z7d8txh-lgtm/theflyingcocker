@@ -231,6 +231,9 @@ server matches `main` again.
    `AI/Brief.md` every Sunday at 18:40 UK time, first run 2027-01-03. The
    `obsidian-vault` repo is attached to it. Test run 2026-12-30 OK: it opened
    personal folders only and pushed the brief to branch `ai`.
+   To check: newest vault
+   backup on GitHub is 2026-12-25; fine if no notes changed since, otherwise
+   look at `/var/log/obsidian-backup.log`.
    Still to decide with the owner: whether the nightly
    backup should stop sending work notes to GitHub (older copies there would
    need a separate clean-up).
